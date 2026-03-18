@@ -2,8 +2,8 @@
 const y = document.getElementById("year");
 if (y) y.textContent = String(new Date().getFullYear());
 
-// Quote form submit
-const form = document.querySelector(".form");
+// Quote form submit (contact page)
+const form = document.getElementById("quoteForm");
 if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -22,21 +22,13 @@ if (form) {
   });
 }
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
-  a.addEventListener("click", (e) => {
-    const t = document.querySelector(a.getAttribute("href"));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth" }); }
-  });
-});
-
 // Reveal on scroll
-const els = document.querySelectorAll(".section");
+const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
     });
   }, { threshold: 0.06 });
-  els.forEach((s) => { s.classList.add("reveal"); obs.observe(s); });
+  revealEls.forEach((el) => obs.observe(el));
 }
